@@ -1,0 +1,1002 @@
+{
+  "name": "iceland-population",
+  "title": "Iceland Population since 1703, with Births and Deaths",
+  "description": "Iceland's population fell by almost a fifth in 1784 and 1785, after the Laki eruption, and only reached 100,000 in 1926. Population in the 1703 census and every year since 1735, with births, deaths, migration and the share who are immigrants.",
+  "keywords": [
+    "iceland population",
+    "population of iceland by year",
+    "iceland population history",
+    "iceland births and deaths",
+    "iceland immigration",
+    "laki eruption famine",
+    "iceland census 1703"
+  ],
+  "licenses": [
+    {
+      "name": "CC-BY-4.0",
+      "title": "Creative Commons Attribution 4.0: credit Statistics Iceland",
+      "path": "https://statice.is/publications/open-data-access/"
+    }
+  ],
+  "sources": [
+    {
+      "title": "Statistics Iceland, Population - key figures (table MAN00000)",
+      "path": "https://px.hagstofa.is/pxen/pxweb/en/Ibuar/Ibuar__mannfjoldi__1_yfirlit__yfirlit_mannfjolda/MAN00000.px"
+    },
+    {
+      "title": "Statistics Iceland, Live births by sex and marital status of mother (table MAN05203)",
+      "path": "https://px.hagstofa.is/pxen/pxweb/en/Ibuar/Ibuar__Faeddirdanir__faeddir__faedingar/MAN05203.px"
+    },
+    {
+      "title": "Statistics Iceland, Fertility and reproduction rates (table MAN05202)",
+      "path": "https://px.hagstofa.is/pxen/pxweb/en/Ibuar/Ibuar__Faeddirdanir__faeddir__faedingar/MAN05202.px"
+    },
+    {
+      "title": "Statistics Iceland, Deaths by sex and age (table MAN05210)",
+      "path": "https://px.hagstofa.is/pxen/pxweb/en/Ibuar/Ibuar__Faeddirdanir__danir__danir/MAN05210.px"
+    },
+    {
+      "title": "Statistics Iceland, External migration (table MAN01400)",
+      "path": "https://px.hagstofa.is/pxen/pxweb/en/Ibuar/Ibuar__buferlaflutningar__buferlaflmillilanda/MAN01400.px"
+    },
+    {
+      "title": "Statistics Iceland, Quarterly population (table MAN10001)",
+      "path": "https://px.hagstofa.is/pxen/pxweb/en/Ibuar/Ibuar__mannfjoldi__1_yfirlit__arsfjordungstolur/MAN10001.px"
+    },
+    {
+      "title": "Statistics Iceland, Quarterly births, deaths and migration (table MAN10002)",
+      "path": "https://px.hagstofa.is/pxen/pxweb/en/Ibuar/Ibuar__mannfjoldi__1_yfirlit__arsfjordungstolur/MAN10002.px"
+    },
+    {
+      "title": "Statistics Iceland, Foreign citizens (table MAN04001)",
+      "path": "https://px.hagstofa.is/pxen/pxweb/en/Ibuar/Ibuar__mannfjoldi__3_bakgrunnur__Rikisfang/MAN04001.px"
+    },
+    {
+      "title": "Statistics Iceland, Population by origin (table MAN43000)",
+      "path": "https://px.hagstofa.is/pxen/pxweb/en/Ibuar/Ibuar__mannfjoldi__3_bakgrunnur__Uppruni/MAN43000.px"
+    },
+    {
+      "title": "Statistics Iceland, Census population by sex (table CEN9901)",
+      "path": "https://px.hagstofa.is/pxen/pxweb/en/Ibuar/Ibuar__manntal__1_yfirlit/CEN9901.px"
+    }
+  ],
+  "upkeep": {
+    "mode": "living",
+    "refresh": "quarterly",
+    "maxLagDays": 150,
+    "workflow": ".github/workflows/update.yml",
+    "gate": {
+      "resources": {
+        "population": {
+          "key": "year",
+          "dateField": "year",
+          "maxKeyLoss": 0
+        },
+        "quarterly": {
+          "key": "quarter_end",
+          "dateField": "quarter_end",
+          "maxKeyLoss": 0
+        },
+        "immigrants": {
+          "key": "date",
+          "dateField": "date",
+          "maxKeyLoss": 0
+        },
+        "census": {
+          "key": "year",
+          "dateField": "year",
+          "maxKeyLoss": 0
+        }
+      }
+    }
+  },
+  "status": "monitored",
+  "resources": [
+    {
+      "name": "population",
+      "path": "data/population.csv",
+      "title": "Iceland's population, births, deaths and migration, 1703 and every year since 1735",
+      "mediatype": "text/csv",
+      "encoding": "utf-8",
+      "schema": {
+        "primaryKey": [
+          "year"
+        ],
+        "fields": [
+          {
+            "name": "year",
+            "type": "year",
+            "description": "Calendar year. The population is counted on 1 January; every other column covers the whole year. No figures exist between 1703 and 1735."
+          },
+          {
+            "name": "population",
+            "type": "integer",
+            "description": "People living in Iceland on 1 January. For 1703, the number counted in the census. Figures between the early censuses are worked out from births and deaths, not counted. From 2011 a new method leaves out people who are registered in Iceland but have moved away."
+          },
+          {
+            "name": "population_change",
+            "type": "integer",
+            "description": "Change in population from 1 January of this year to 1 January of the next."
+          },
+          {
+            "name": "population_change_percent",
+            "type": "number",
+            "description": "The same change as a percentage of the population on 1 January."
+          },
+          {
+            "name": "births",
+            "type": "integer",
+            "description": "Live births during the year to mothers living in Iceland (from 1838). Stillbirths are not included."
+          },
+          {
+            "name": "deaths",
+            "type": "integer",
+            "description": "Deaths during the year of people living in Iceland (from 1841)."
+          },
+          {
+            "name": "natural_increase",
+            "type": "integer",
+            "description": "Births minus deaths; negative when more people died than were born (from 1735)."
+          },
+          {
+            "name": "immigration",
+            "type": "integer",
+            "description": "People who moved to Iceland during the year (from 1961). Before 1986 only one move per person per year was recorded."
+          },
+          {
+            "name": "emigration",
+            "type": "integer",
+            "description": "People who moved away from Iceland during the year (from 1961). Before 1986 only one move per person per year was recorded."
+          },
+          {
+            "name": "net_migration",
+            "type": "integer",
+            "description": "Immigration minus emigration (from 1801). In many early years this is a total spread evenly between two censuses, not a yearly count."
+          },
+          {
+            "name": "statistical_adjustment",
+            "type": "integer",
+            "description": "The part of the population change that births, deaths and migration do not explain (from 1961). The -6,543 in 2010 is the switch to the new counting method."
+          },
+          {
+            "name": "birth_rate",
+            "type": "number",
+            "description": "Live births per 1,000 people, using the average of the population at the start and end of the year. Calculated by DataHub."
+          },
+          {
+            "name": "death_rate",
+            "type": "number",
+            "description": "Deaths per 1,000 people, using the average of the population at the start and end of the year. Calculated by DataHub."
+          },
+          {
+            "name": "fertility_rate",
+            "type": "number",
+            "description": "Total fertility rate: children a woman would have over her life at that year's birth rates (from 1853)."
+          },
+          {
+            "name": "births_to_unmarried_mothers",
+            "type": "integer",
+            "description": "Live births to mothers who were not married, including those living with a partner (from 1850; blank for 1873 to 1877)."
+          },
+          {
+            "name": "infant_deaths",
+            "type": "integer",
+            "description": "Children who died in their first year of life (from 1841)."
+          }
+        ]
+      }
+    },
+    {
+      "name": "quarterly",
+      "path": "data/quarterly.csv",
+      "title": "Iceland's population, births, deaths and migration by quarter since the end of 2010",
+      "mediatype": "text/csv",
+      "encoding": "utf-8",
+      "schema": {
+        "primaryKey": [
+          "quarter_end"
+        ],
+        "fields": [
+          {
+            "name": "quarter_end",
+            "type": "date",
+            "description": "Last day of the quarter."
+          },
+          {
+            "name": "population",
+            "type": "integer",
+            "description": "People living in Iceland at the end of the quarter, rounded to 10 by Statistics Iceland."
+          },
+          {
+            "name": "icelandic_citizens",
+            "type": "integer",
+            "description": "Of these, people with Icelandic citizenship."
+          },
+          {
+            "name": "foreign_citizens",
+            "type": "integer",
+            "description": "Of these, people without Icelandic citizenship."
+          },
+          {
+            "name": "births",
+            "type": "integer",
+            "description": "Live births during the quarter."
+          },
+          {
+            "name": "deaths",
+            "type": "integer",
+            "description": "Deaths during the quarter."
+          },
+          {
+            "name": "immigration",
+            "type": "integer",
+            "description": "People who moved to Iceland during the quarter."
+          },
+          {
+            "name": "emigration",
+            "type": "integer",
+            "description": "People who moved away from Iceland during the quarter."
+          },
+          {
+            "name": "net_migration",
+            "type": "integer",
+            "description": "Immigration minus emigration."
+          }
+        ]
+      }
+    },
+    {
+      "name": "immigrants",
+      "path": "data/immigrants.csv",
+      "title": "Foreign citizens living in Iceland since 1950 and immigrants since 1995",
+      "mediatype": "text/csv",
+      "encoding": "utf-8",
+      "schema": {
+        "primaryKey": [
+          "date"
+        ],
+        "fields": [
+          {
+            "name": "date",
+            "type": "date",
+            "description": "Day the figures refer to: 1 December up to 1996, 1 January from 1998."
+          },
+          {
+            "name": "population",
+            "type": "integer",
+            "description": "People living in Iceland on that day (from 1995)."
+          },
+          {
+            "name": "foreign_citizens",
+            "type": "integer",
+            "description": "People living in Iceland without Icelandic citizenship."
+          },
+          {
+            "name": "foreign_citizens_percent",
+            "type": "number",
+            "description": "Foreign citizens as a percentage of the population."
+          },
+          {
+            "name": "immigrants",
+            "type": "integer",
+            "description": "People born abroad whose parents and grandparents were all born abroad too, whatever their citizenship (from 1995)."
+          },
+          {
+            "name": "immigrants_percent",
+            "type": "number",
+            "description": "Immigrants as a percentage of the population. Calculated by DataHub."
+          },
+          {
+            "name": "second_generation_immigrants",
+            "type": "integer",
+            "description": "People born in Iceland whose parents are both immigrants (from 1995)."
+          }
+        ]
+      }
+    },
+    {
+      "name": "census",
+      "path": "data/census.csv",
+      "title": "People counted in Iceland's censuses since 1703, men and women",
+      "mediatype": "text/csv",
+      "encoding": "utf-8",
+      "schema": {
+        "primaryKey": [
+          "year"
+        ],
+        "fields": [
+          {
+            "name": "year",
+            "type": "year",
+            "description": "Year of the census."
+          },
+          {
+            "name": "population",
+            "type": "integer",
+            "description": "People counted in the census."
+          },
+          {
+            "name": "males",
+            "type": "integer",
+            "description": "Men and boys counted."
+          },
+          {
+            "name": "females",
+            "type": "integer",
+            "description": "Women and girls counted."
+          }
+        ]
+      }
+    }
+  ],
+  "views": [
+    {
+      "name": "population-since-1703",
+      "title": "Iceland took 223 years to double to 100,000 people, then a century to reach almost 400,000",
+      "description": "People living in Iceland on 1 January. The first dot is the 1703 census; yearly figures start in 1735.",
+      "resources": [
+        "population"
+      ],
+      "specType": "vega-lite",
+      "spec": {
+        "width": "container",
+        "height": 340,
+        "transform": [
+          {
+            "calculate": "isDate(datum.year) ? utcyear(datum.year) : toNumber(datum.year)",
+            "as": "yr"
+          },
+          {
+            "calculate": "toNumber(datum.population)",
+            "as": "people"
+          }
+        ],
+        "layer": [
+          {
+            "transform": [
+              {
+                "filter": "datum.yr >= 1735"
+              }
+            ],
+            "mark": {
+              "type": "line",
+              "strokeWidth": 2,
+              "color": "#111827"
+            },
+            "encoding": {
+              "x": {
+                "field": "yr",
+                "type": "quantitative",
+                "axis": {
+                  "title": "Year",
+                  "format": "d",
+                  "tickCount": 8,
+                  "grid": false
+                },
+                "scale": {
+                  "domainMin": 1700,
+                  "nice": false,
+                  "zero": false
+                }
+              },
+              "y": {
+                "field": "people",
+                "type": "quantitative",
+                "axis": {
+                  "title": "People living in Iceland on 1 January",
+                  "format": ",d",
+                  "tickCount": 5
+                },
+                "scale": {
+                  "domain": [
+                    0,
+                    440000
+                  ],
+                  "nice": false
+                }
+              },
+              "tooltip": [
+                {
+                  "field": "yr",
+                  "type": "quantitative",
+                  "title": "Year",
+                  "format": "d"
+                },
+                {
+                  "field": "people",
+                  "type": "quantitative",
+                  "title": "People on 1 January",
+                  "format": ",d"
+                }
+              ]
+            }
+          },
+          {
+            "transform": [
+              {
+                "filter": "datum.yr == 1703 || datum.yr == 1787 || datum.yr == 1926"
+              }
+            ],
+            "mark": {
+              "type": "point",
+              "filled": true,
+              "size": 45,
+              "color": "#111827",
+              "opacity": 1
+            },
+            "encoding": {
+              "x": {
+                "field": "yr",
+                "type": "quantitative",
+                "axis": {
+                  "title": "Year",
+                  "format": "d",
+                  "tickCount": 8,
+                  "grid": false
+                },
+                "scale": {
+                  "domainMin": 1700,
+                  "nice": false,
+                  "zero": false
+                }
+              },
+              "y": {
+                "field": "people",
+                "type": "quantitative",
+                "axis": {
+                  "title": "People living in Iceland on 1 January",
+                  "format": ",d",
+                  "tickCount": 5
+                },
+                "scale": {
+                  "domain": [
+                    0,
+                    440000
+                  ],
+                  "nice": false
+                }
+              },
+              "tooltip": [
+                {
+                  "field": "yr",
+                  "type": "quantitative",
+                  "title": "Year",
+                  "format": "d"
+                },
+                {
+                  "field": "people",
+                  "type": "quantitative",
+                  "title": "People on 1 January",
+                  "format": ",d"
+                }
+              ]
+            }
+          },
+          {
+            "transform": [
+              {
+                "filter": "datum.yr == 1703"
+              }
+            ],
+            "mark": {
+              "type": "text",
+              "align": "left",
+              "dx": -4,
+              "dy": -14,
+              "fontSize": 12,
+              "color": "#111827",
+              "text": "50,000 in 1703"
+            },
+            "encoding": {
+              "x": {
+                "field": "yr",
+                "type": "quantitative",
+                "axis": {
+                  "title": "Year",
+                  "format": "d",
+                  "tickCount": 8,
+                  "grid": false
+                },
+                "scale": {
+                  "domainMin": 1700,
+                  "nice": false,
+                  "zero": false
+                }
+              },
+              "y": {
+                "field": "people",
+                "type": "quantitative",
+                "axis": {
+                  "title": "People living in Iceland on 1 January",
+                  "format": ",d",
+                  "tickCount": 5
+                },
+                "scale": {
+                  "domain": [
+                    0,
+                    440000
+                  ],
+                  "nice": false
+                }
+              }
+            }
+          },
+          {
+            "transform": [
+              {
+                "filter": "datum.yr == 1787"
+              }
+            ],
+            "mark": {
+              "type": "text",
+              "align": "middle",
+              "dx": 0,
+              "dy": 18,
+              "fontSize": 12,
+              "color": "#111827",
+              "text": "39,000 in 1787"
+            },
+            "encoding": {
+              "x": {
+                "field": "yr",
+                "type": "quantitative",
+                "axis": {
+                  "title": "Year",
+                  "format": "d",
+                  "tickCount": 8,
+                  "grid": false
+                },
+                "scale": {
+                  "domainMin": 1700,
+                  "nice": false,
+                  "zero": false
+                }
+              },
+              "y": {
+                "field": "people",
+                "type": "quantitative",
+                "axis": {
+                  "title": "People living in Iceland on 1 January",
+                  "format": ",d",
+                  "tickCount": 5
+                },
+                "scale": {
+                  "domain": [
+                    0,
+                    440000
+                  ],
+                  "nice": false
+                }
+              }
+            }
+          },
+          {
+            "transform": [
+              {
+                "filter": "datum.yr == 1926"
+              }
+            ],
+            "mark": {
+              "type": "text",
+              "align": "right",
+              "dx": -8,
+              "dy": -10,
+              "fontSize": 12,
+              "color": "#111827",
+              "text": "100,000 in 1926"
+            },
+            "encoding": {
+              "x": {
+                "field": "yr",
+                "type": "quantitative",
+                "axis": {
+                  "title": "Year",
+                  "format": "d",
+                  "tickCount": 8,
+                  "grid": false
+                },
+                "scale": {
+                  "domainMin": 1700,
+                  "nice": false,
+                  "zero": false
+                }
+              },
+              "y": {
+                "field": "people",
+                "type": "quantitative",
+                "axis": {
+                  "title": "People living in Iceland on 1 January",
+                  "format": ",d",
+                  "tickCount": 5
+                },
+                "scale": {
+                  "domain": [
+                    0,
+                    440000
+                  ],
+                  "nice": false
+                }
+              }
+            }
+          },
+          {
+            "transform": [
+              {
+                "joinaggregate": [
+                  {
+                    "op": "max",
+                    "field": "yr",
+                    "as": "last"
+                  }
+                ]
+              },
+              {
+                "filter": "datum.yr == datum.last"
+              }
+            ],
+            "mark": {
+              "type": "point",
+              "filled": true,
+              "size": 45,
+              "color": "#111827",
+              "opacity": 1
+            },
+            "encoding": {
+              "x": {
+                "field": "yr",
+                "type": "quantitative",
+                "axis": {
+                  "title": "Year",
+                  "format": "d",
+                  "tickCount": 8,
+                  "grid": false
+                },
+                "scale": {
+                  "domainMin": 1700,
+                  "nice": false,
+                  "zero": false
+                }
+              },
+              "y": {
+                "field": "people",
+                "type": "quantitative",
+                "axis": {
+                  "title": "People living in Iceland on 1 January",
+                  "format": ",d",
+                  "tickCount": 5
+                },
+                "scale": {
+                  "domain": [
+                    0,
+                    440000
+                  ],
+                  "nice": false
+                }
+              },
+              "tooltip": [
+                {
+                  "field": "yr",
+                  "type": "quantitative",
+                  "title": "Year",
+                  "format": "d"
+                },
+                {
+                  "field": "people",
+                  "type": "quantitative",
+                  "title": "People on 1 January",
+                  "format": ",d"
+                }
+              ]
+            }
+          },
+          {
+            "transform": [
+              {
+                "joinaggregate": [
+                  {
+                    "op": "max",
+                    "field": "yr",
+                    "as": "last"
+                  }
+                ]
+              },
+              {
+                "filter": "datum.yr == datum.last"
+              },
+              {
+                "calculate": "format(round(datum.people / 1000) * 1000, ',d') + ' in ' + datum.yr",
+                "as": "label"
+              }
+            ],
+            "mark": {
+              "type": "text",
+              "align": "right",
+              "dx": -8,
+              "dy": -12,
+              "fontSize": 12,
+              "color": "#111827"
+            },
+            "encoding": {
+              "x": {
+                "field": "yr",
+                "type": "quantitative",
+                "axis": {
+                  "title": "Year",
+                  "format": "d",
+                  "tickCount": 8,
+                  "grid": false
+                },
+                "scale": {
+                  "domainMin": 1700,
+                  "nice": false,
+                  "zero": false
+                }
+              },
+              "y": {
+                "field": "people",
+                "type": "quantitative",
+                "axis": {
+                  "title": "People living in Iceland on 1 January",
+                  "format": ",d",
+                  "tickCount": 5
+                },
+                "scale": {
+                  "domain": [
+                    0,
+                    440000
+                  ],
+                  "nice": false
+                }
+              },
+              "text": {
+                "field": "label",
+                "type": "nominal"
+              }
+            }
+          }
+        ]
+      }
+    },
+    {
+      "name": "laki-famine",
+      "title": "Iceland's population fell by almost a fifth in 1784 and 1785, after the Laki eruption",
+      "description": "People living in Iceland on 1 January, 1735 to 1850. The eruption began in June 1783; livestock died across the country and famine followed.",
+      "resources": [
+        "population"
+      ],
+      "specType": "vega-lite",
+      "spec": {
+        "width": "container",
+        "height": 320,
+        "transform": [
+          {
+            "calculate": "isDate(datum.year) ? utcyear(datum.year) : toNumber(datum.year)",
+            "as": "yr"
+          },
+          {
+            "calculate": "toNumber(datum.population)",
+            "as": "people"
+          },
+          {
+            "filter": "datum.yr >= 1735 && datum.yr <= 1850"
+          }
+        ],
+        "layer": [
+          {
+            "mark": {
+              "type": "line",
+              "strokeWidth": 2,
+              "color": "#111827"
+            },
+            "encoding": {
+              "x": {
+                "field": "yr",
+                "type": "quantitative",
+                "axis": {
+                  "title": "Year",
+                  "format": "d",
+                  "tickCount": 8,
+                  "grid": false
+                },
+                "scale": {
+                  "domainMin": 1735,
+                  "nice": false,
+                  "zero": false
+                }
+              },
+              "y": {
+                "field": "people",
+                "type": "quantitative",
+                "axis": {
+                  "title": "People living in Iceland on 1 January",
+                  "format": ",d",
+                  "tickCount": 5
+                },
+                "scale": {
+                  "domain": [
+                    0,
+                    65000
+                  ],
+                  "nice": false
+                }
+              },
+              "tooltip": [
+                {
+                  "field": "yr",
+                  "type": "quantitative",
+                  "title": "Year",
+                  "format": "d"
+                },
+                {
+                  "field": "people",
+                  "type": "quantitative",
+                  "title": "People on 1 January",
+                  "format": ",d"
+                }
+              ]
+            }
+          },
+          {
+            "transform": [
+              {
+                "filter": "datum.yr == 1784 || datum.yr == 1786"
+              }
+            ],
+            "mark": {
+              "type": "point",
+              "filled": true,
+              "size": 45,
+              "color": "#111827",
+              "opacity": 1
+            },
+            "encoding": {
+              "x": {
+                "field": "yr",
+                "type": "quantitative",
+                "axis": {
+                  "title": "Year",
+                  "format": "d",
+                  "tickCount": 8,
+                  "grid": false
+                },
+                "scale": {
+                  "domainMin": 1735,
+                  "nice": false,
+                  "zero": false
+                }
+              },
+              "y": {
+                "field": "people",
+                "type": "quantitative",
+                "axis": {
+                  "title": "People living in Iceland on 1 January",
+                  "format": ",d",
+                  "tickCount": 5
+                },
+                "scale": {
+                  "domain": [
+                    0,
+                    65000
+                  ],
+                  "nice": false
+                }
+              },
+              "tooltip": [
+                {
+                  "field": "yr",
+                  "type": "quantitative",
+                  "title": "Year",
+                  "format": "d"
+                },
+                {
+                  "field": "people",
+                  "type": "quantitative",
+                  "title": "People on 1 January",
+                  "format": ",d"
+                }
+              ]
+            }
+          },
+          {
+            "transform": [
+              {
+                "filter": "datum.yr == 1784"
+              }
+            ],
+            "mark": {
+              "type": "text",
+              "align": "middle",
+              "dx": 0,
+              "dy": -16,
+              "fontSize": 12,
+              "color": "#111827",
+              "text": "49,800 at the start of 1784"
+            },
+            "encoding": {
+              "x": {
+                "field": "yr",
+                "type": "quantitative",
+                "axis": {
+                  "title": "Year",
+                  "format": "d",
+                  "tickCount": 8,
+                  "grid": false
+                },
+                "scale": {
+                  "domainMin": 1735,
+                  "nice": false,
+                  "zero": false
+                }
+              },
+              "y": {
+                "field": "people",
+                "type": "quantitative",
+                "axis": {
+                  "title": "People living in Iceland on 1 January",
+                  "format": ",d",
+                  "tickCount": 5
+                },
+                "scale": {
+                  "domain": [
+                    0,
+                    65000
+                  ],
+                  "nice": false
+                }
+              }
+            }
+          },
+          {
+            "transform": [
+              {
+                "filter": "datum.yr == 1786"
+              }
+            ],
+            "mark": {
+              "type": "text",
+              "align": "left",
+              "dx": 12,
+              "dy": 14,
+              "fontSize": 12,
+              "color": "#111827",
+              "text": "40,400 at the start of 1786"
+            },
+            "encoding": {
+              "x": {
+                "field": "yr",
+                "type": "quantitative",
+                "axis": {
+                  "title": "Year",
+                  "format": "d",
+                  "tickCount": 8,
+                  "grid": false
+                },
+                "scale": {
+                  "domainMin": 1735,
+                  "nice": false,
+                  "zero": false
+                }
+              },
+              "y": {
+                "field": "people",
+                "type": "quantitative",
+                "axis": {
+                  "title": "People living in Iceland on 1 January",
+                  "format": ",d",
+                  "tickCount": 5
+                },
+                "scale": {
+                  "domain": [
+                    0,
+                    65000
+                  ],
+                  "nice": false
+                }
+              }
+            }
+          }
+        ]
+      }
+    }
+  ]
+}
