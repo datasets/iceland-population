@@ -1,7 +1,7 @@
 {
   "name": "iceland-population",
   "title": "Iceland Population since 1703, with Births and Deaths",
-  "description": "Iceland's population fell by almost a fifth in 1784 and 1785, after the Laki eruption, and only reached 100,000 in 1926. Population in the 1703 census and every year since 1735, with births, deaths, migration and the share who are immigrants.",
+  "description": "Iceland's population fell by almost a fifth in 1784 and 1785, after the Laki eruption, and only reached 100,000 by 1926. Population in the 1703 census and every year since 1735, with births, deaths, migration and the share who are immigrants.",
   "keywords": [
     "iceland population",
     "population of iceland by year",
@@ -111,7 +111,7 @@
           {
             "name": "population",
             "type": "integer",
-            "description": "People living in Iceland on 1 January. For 1703, the number counted in the census. Figures between the early censuses are worked out from births and deaths, not counted. From 2011 a new method leaves out people who are registered in Iceland but have moved away."
+            "description": "People living in Iceland on 1 January. For 1703, the number counted in the census. Before 1801 every yearly change equals births minus deaths, so figures between censuses look calculated, not counted. From 2011 a new method leaves out people who are registered in Iceland but have moved away."
           },
           {
             "name": "population_change",
@@ -333,7 +333,7 @@
     {
       "name": "population-since-1703",
       "title": "Iceland took 223 years to double to 100,000 people, then a century to reach almost 400,000",
-      "description": "People living in Iceland on 1 January. The first dot is the 1703 census; yearly figures start in 1735.",
+      "description": "People living in Iceland on 1 January. The first dot is the 1703 census; yearly figures start in 1735. The dip in 2011 is a change of method, not people leaving.",
       "resources": [
         "population"
       ],
